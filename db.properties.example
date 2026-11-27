@@ -1,0 +1,5 @@
+# Salin file ini menjadi "db.properties" (di root proyek ATAU di src/main/resources/db.properties)
+# lalu sesuaikan dengan kredensial PostgreSQL lokal Anda.
+db.url=jdbc:postgresql://localhost:5432/arenakampus_db
+db.user=postgres
+db.password=postgres

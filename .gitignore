@@ -1,0 +1,23 @@
+# Konfigurasi koneksi database (WAJIB tidak ikut ter-upload ke GitHub)
+db.properties
+
+# File hasil build Java
+*.class
+out/
+build/
+
+# File konfigurasi IDE pribadi (IntelliJ IDEA, VS Code, NetBeans, Eclipse)
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+nbproject/
+.classpath
+.project
+.settings/
+
+# File OS & log sementara
+.DS_Store
+Thumbs.db
+*.log
