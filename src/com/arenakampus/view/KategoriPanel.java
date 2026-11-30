@@ -29,9 +29,6 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.List;
 
-/**
- * Halaman Data Master 1: Manajemen Kategori Lomba (CRUD + Search + JPopupMenu + MouseAdapter).
- */
 public class KategoriPanel extends JPanel {
 
     private final MasterDataService service;
@@ -65,7 +62,6 @@ public class KategoriPanel extends JPanel {
 
         add(UIStyle.createTitleLabel("Data Master: Kategori Lomba"), BorderLayout.NORTH);
 
-        // Panel Form Input (GridBagLayout)
         JPanel formCard = UIStyle.createCardPanel();
         formCard.setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
@@ -76,7 +72,8 @@ public class KategoriPanel extends JPanel {
         txtNama = UIStyle.createTextField(20);
         cmbKesulitan = new JComboBox<>(AppConstants.DAFTAR_KESULITAN);
         cmbKesulitan.setFont(UIStyle.FONT_BODY);
-        spnMaksAnggota = new JSpinner(new SpinnerNumberModel(3, AppConstants.MIN_ANGGOTA_TIM, AppConstants.MAX_ANGGOTA_KATEGORI, 1));
+        spnMaksAnggota = new JSpinner(
+                new SpinnerNumberModel(3, AppConstants.MIN_ANGGOTA_TIM, AppConstants.MAX_ANGGOTA_KATEGORI, 1));
         spnMaksAnggota.setFont(UIStyle.FONT_BODY);
         txtKeterangan = UIStyle.createTextField(30);
 
@@ -111,7 +108,6 @@ public class KategoriPanel extends JPanel {
         gbc.gridwidth = 4;
         formCard.add(btnBar, gbc);
 
-        // Panel Tabel & Pencarian
         JPanel tableCard = UIStyle.createCardPanel();
         tableCard.setLayout(new BorderLayout(0, 10));
 
@@ -131,7 +127,7 @@ public class KategoriPanel extends JPanel {
         searchBar.add(btnCari);
         searchBar.add(btnSemua);
 
-        String[] columns = {"ID", "Kode", "Nama Kategori", "Kesulitan", "Maks Anggota", "Keterangan"};
+        String[] columns = { "ID", "Kode", "Nama Kategori", "Kesulitan", "Maks Anggota", "Keterangan" };
         tableModel = new DefaultTableModel(columns, 0) {
             @Override
             public boolean isCellEditable(int row, int col) {
@@ -152,7 +148,8 @@ public class KategoriPanel extends JPanel {
         add(body, BorderLayout.CENTER);
     }
 
-    private void addField(JPanel panel, GridBagConstraints gbc, int col, int row, String label, java.awt.Component comp) {
+    private void addField(JPanel panel, GridBagConstraints gbc, int col, int row, String label,
+            java.awt.Component comp) {
         gbc.gridwidth = 1;
         gbc.weightx = 0.0;
         gbc.gridx = col;
@@ -225,7 +222,8 @@ public class KategoriPanel extends JPanel {
 
     private void simpanData(boolean isUpdate) {
         if (isUpdate && selectedId < 0) {
-            JOptionPane.showMessageDialog(this, "Pilih data kategori dari tabel terlebih dahulu.", "Info", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Pilih data kategori dari tabel terlebih dahulu.", "Info",
+                    JOptionPane.WARNING_MESSAGE);
             return;
         }
         KategoriLomba k = new KategoriLomba(
@@ -234,11 +232,12 @@ public class KategoriPanel extends JPanel {
                 txtNama.getText(),
                 (String) cmbKesulitan.getSelectedItem(),
                 (Integer) spnMaksAnggota.getValue(),
-                txtKeterangan.getText()
-        );
+                txtKeterangan.getText());
         try {
             service.saveKategori(k, isUpdate);
-            JOptionPane.showMessageDialog(this, isUpdate ? "Kategori berhasil diperbarui." : "Kategori baru berhasil ditambahkan.", "Sukses", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this,
+                    isUpdate ? "Kategori berhasil diperbarui." : "Kategori baru berhasil ditambahkan.", "Sukses",
+                    JOptionPane.INFORMATION_MESSAGE);
             resetForm();
             refreshData();
         } catch (ArenaKampusException ex) {
@@ -250,13 +249,15 @@ public class KategoriPanel extends JPanel {
         if (selectedId < 0) {
             return;
         }
-        int confirm = JOptionPane.showConfirmDialog(this, "Hapus kategori lomba terpilih?", "Konfirmasi Hapus", JOptionPane.YES_NO_OPTION);
+        int confirm = JOptionPane.showConfirmDialog(this, "Hapus kategori lomba terpilih?", "Konfirmasi Hapus",
+                JOptionPane.YES_NO_OPTION);
         if (confirm != JOptionPane.YES_OPTION) {
             return;
         }
         try {
             service.deleteKategori(selectedId);
-            JOptionPane.showMessageDialog(this, "Kategori berhasil dihapus.", "Sukses", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Kategori berhasil dihapus.", "Sukses",
+                    JOptionPane.INFORMATION_MESSAGE);
             resetForm();
             refreshData();
         } catch (ArenaKampusException ex) {
@@ -284,7 +285,7 @@ public class KategoriPanel extends JPanel {
         this.currentData = list;
         tableModel.setRowCount(0);
         for (KategoriLomba k : list) {
-            tableModel.addRow(new Object[]{
+            tableModel.addRow(new Object[] {
                     k.getId(),
                     k.getKodeKategori(),
                     k.getNamaKategori(),

@@ -3,6 +3,7 @@ package com.arenakampus.util;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComponent;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.JTextField;
@@ -23,6 +24,7 @@ public final class UIStyle {
     public static final Color COLOR_PRIMARY = new Color(30, 58, 95);
     public static final Color COLOR_ACCENT = new Color(13, 148, 136);
     public static final Color COLOR_SURFACE = new Color(248, 250, 252);
+    public static final Color BG_APP = COLOR_SURFACE;
 
     public static final Color COLOR_PRIMARY_DARK = new Color(20, 41, 69);
     public static final Color COLOR_PRIMARY_HOVER = new Color(41, 78, 125);
@@ -80,6 +82,34 @@ public final class UIStyle {
 
     public static JButton createDangerButton(String text) {
         return createStyledButton(text, COLOR_DANGER, Color.WHITE);
+    }
+
+    public static JButton createSuccessButton(String text) {
+        return createPrimaryButton(text);
+    }
+
+    public static JButton createNeutralButton(String text) {
+        return createStyledButton(text, COLOR_TEXT_MUTED, Color.WHITE);
+    }
+
+    public static JLabel createTitleLabel(String text) {
+        JLabel label = new JLabel(text);
+        label.setFont(FONT_HEADER);
+        label.setForeground(COLOR_PRIMARY);
+        return label;
+    }
+
+    public static JLabel createFormLabel(String text) {
+        JLabel label = new JLabel(text);
+        label.setFont(FONT_SUBTITLE);
+        label.setForeground(COLOR_TEXT_DARK);
+        return label;
+    }
+
+    public static JTextField createTextField(int columns) {
+        JTextField field = new JTextField(columns);
+        styleTextField(field);
+        return field;
     }
 
     private static JButton createStyledButton(String text, Color bg, Color fg) {

@@ -36,6 +36,7 @@ public class MainFrame extends JFrame {
     private final JLabel lblPageTitle;
     private final Map<String, JButton> sidebarButtons;
     private DashboardPanel dashboardPanel;
+    private PendaftaranPanel pendaftaranPanel;
     private String activeCard;
 
     public MainFrame(User user) {
@@ -288,10 +289,8 @@ public class MainFrame extends JFrame {
                 "Panel pengelolaan data Dosen Pembimbing (khusus ADMIN)."
         ), AppConstants.CARD_DOSEN);
 
-        contentPanel.add(createPlaceholderCard(
-                "Pendaftaran Tim Delegasi",
-                "Panel transaksi pendaftaran tim delegasi, validasi aturan bisnis, dan perhitungan subsidi."
-        ), AppConstants.CARD_PENDAFTARAN);
+        this.pendaftaranPanel = new PendaftaranPanel(currentUser);
+        contentPanel.add(pendaftaranPanel, AppConstants.CARD_PENDAFTARAN);
 
         contentPanel.add(createPlaceholderCard(
                 "Laporan & Ekspor",
@@ -329,6 +328,8 @@ public class MainFrame extends JFrame {
         this.activeCard = cardKey;
         if (AppConstants.CARD_DASHBOARD.equals(cardKey) && dashboardPanel != null) {
             dashboardPanel.refreshData();
+        } else if (AppConstants.CARD_PENDAFTARAN.equals(cardKey) && pendaftaranPanel != null) {
+            pendaftaranPanel.refreshData();
         }
         cardLayout.show(contentPanel, cardKey);
         lblPageTitle.setText(pageTitle);
@@ -359,4 +360,3 @@ public class MainFrame extends JFrame {
         }
     }
 }
-
