@@ -7,12 +7,27 @@ import com.arenakampus.model.AnggotaTim;
 import com.arenakampus.model.PendaftaranTim;
 
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 public class PendaftaranTimDAO {
+
+    private static final String BASE_SELECT =
+            "SELECT p.id_pendaftaran, p.kode_registrasi, p.id_kompetisi, k.nama_kompetisi, "
+                    + "k.tingkat AS tingkat_kompetisi, kat.nama_kategori, p.id_dosen, "
+                    + "d.nama_dosen, p.id_user, u.nama_lengkap AS nama_operator, "
+                    + "p.nama_tim, p.tanggal_daftar, p.total_biaya, p.subsidi_kampus, "
+                    + "p.biaya_mandiri, p.status "
+                    + "FROM pendaftaran_tim p "
+                    + "JOIN kompetisi k ON p.id_kompetisi = k.id_kompetisi "
+                    + "JOIN kategori_lomba kat ON k.id_kategori = kat.id_kategori "
+                    + "JOIN dosen_pembimbing d ON p.id_dosen = d.id_dosen "
+                    + "JOIN users u ON p.id_user = u.id_user ";
 
     private static final String SQL_KURANGI_KUOTA =
             "UPDATE kompetisi SET kuota_tim = kuota_tim - ? "
@@ -202,6 +217,169 @@ public class PendaftaranTimDAO {
                 return rs.getInt(1) > 0;
             }
         }
+    }
+
+    public List<PendaftaranTim> findAll() throws SQLException {
+        String sql = BASE_SELECT + "ORDER BY p.id_pendaftaran DESC";
+        List<PendaftaranTim> list = new ArrayList<>();
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                list.add(mapPendaftaranRow(rs));
+            }
+        }
+        return list;
+    }
+
+    public List<PendaftaranTim> searchByKeyword(String keyword) throws SQLException {
+        String sql = BASE_SELECT
+                + "WHERE LOWER(p.kode_registrasi) LIKE ? "
+                + "OR LOWER(p.nama_tim) LIKE ? "
+                + "OR LOWER(k.nama_kompetisi) LIKE ? "
+                + "OR LOWER(d.nama_dosen) LIKE ? "
+                + "ORDER BY p.id_pendaftaran DESC";
+        List<PendaftaranTim> list = new ArrayList<>();
+        String pattern = "%" + keyword.toLowerCase() + "%";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            for (int i = 1; i <= 4; i++) {
+                ps.setString(i, pattern);
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    list.add(mapPendaftaranRow(rs));
+                }
+            }
+        }
+        return list;
+    }
+
+    public List<PendaftaranTim> filterLaporan(String status, String tingkat,
+                                              LocalDate dari, LocalDate sampai) throws SQLException {
+        StringBuilder sql = new StringBuilder(BASE_SELECT).append("WHERE 1=1 ");
+        List<Object> params = new ArrayList<>();
+
+        if (status != null && !status.trim().isEmpty() && !"SEMUA".equalsIgnoreCase(status.trim())) {
+            sql.append("AND p.status = ? ");
+            params.add(status.trim());
+        }
+        if (tingkat != null && !tingkat.trim().isEmpty() && !"SEMUA".equalsIgnoreCase(tingkat.trim())) {
+            sql.append("AND k.tingkat = ? ");
+            params.add(tingkat.trim());
+        }
+        if (dari != null) {
+            sql.append("AND p.tanggal_daftar >= ? ");
+            params.add(Date.valueOf(dari));
+        }
+        if (sampai != null) {
+            sql.append("AND p.tanggal_daftar <= ? ");
+            params.add(Date.valueOf(sampai));
+        }
+        sql.append("ORDER BY p.tanggal_daftar DESC, p.id_pendaftaran DESC");
+
+        List<PendaftaranTim> list = new ArrayList<>();
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+            for (int i = 0; i < params.size(); i++) {
+                ps.setObject(i + 1, params.get(i));
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    list.add(mapPendaftaranRow(rs));
+                }
+            }
+        }
+        return list;
+    }
+
+    public List<AnggotaTim> findAnggotaByPendaftaran(int idPendaftaran) throws SQLException {
+        String sql = "SELECT a.id_anggota, a.id_pendaftaran, a.id_mahasiswa, "
+                + "m.nim, m.nama_lengkap, m.prodi, a.peran_tim "
+                + "FROM anggota_tim a "
+                + "JOIN mahasiswa m ON a.id_mahasiswa = m.id_mahasiswa "
+                + "WHERE a.id_pendaftaran = ? "
+                + "ORDER BY CASE WHEN a.peran_tim = 'KETUA' THEN 0 ELSE 1 END, m.nama_lengkap ASC";
+        List<AnggotaTim> list = new ArrayList<>();
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, idPendaftaran);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    AnggotaTim a = new AnggotaTim();
+                    a.setId(rs.getInt("id_anggota"));
+                    a.setIdPendaftaran(rs.getInt("id_pendaftaran"));
+                    a.setIdMahasiswa(rs.getInt("id_mahasiswa"));
+                    a.setNimMahasiswa(rs.getString("nim"));
+                    a.setNamaMahasiswa(rs.getString("nama_lengkap"));
+                    a.setProdiMahasiswa(rs.getString("prodi"));
+                    a.setPeranTim(rs.getString("peran_tim"));
+                    list.add(a);
+                }
+            }
+        }
+        return list;
+    }
+
+    public int countBimbinganAktifDosen(int idDosen) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM pendaftaran_tim "
+                + "WHERE id_dosen = ? AND status IN (?, ?)";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, idDosen);
+            ps.setString(2, AppConstants.STATUS_MENUNGGU);
+            ps.setString(3, AppConstants.STATUS_DISETUJUI);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getInt(1);
+            }
+        }
+    }
+
+    public int getNextSequenceNumber() throws SQLException {
+        String sql = "SELECT COALESCE(MAX(id_pendaftaran), 0) + 1 FROM pendaftaran_tim";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            rs.next();
+            return rs.getInt(1);
+        }
+    }
+
+    public double sumTotalSubsidiDisetujui() throws SQLException {
+        String sql = "SELECT COALESCE(SUM(subsidi_kampus), 0) FROM pendaftaran_tim WHERE status = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, AppConstants.STATUS_DISETUJUI);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getDouble(1);
+            }
+        }
+    }
+
+    private PendaftaranTim mapPendaftaranRow(ResultSet rs) throws SQLException {
+        PendaftaranTim p = new PendaftaranTim();
+        p.setId(rs.getInt("id_pendaftaran"));
+        p.setKodeRegistrasi(rs.getString("kode_registrasi"));
+        p.setIdKompetisi(rs.getInt("id_kompetisi"));
+        p.setNamaKompetisi(rs.getString("nama_kompetisi"));
+        p.setTingkatKompetisi(rs.getString("tingkat_kompetisi"));
+        p.setNamaKategori(rs.getString("nama_kategori"));
+        p.setIdDosen(rs.getInt("id_dosen"));
+        p.setNamaDosen(rs.getString("nama_dosen"));
+        p.setIdUser(rs.getInt("id_user"));
+        p.setNamaOperator(rs.getString("nama_operator"));
+        p.setNamaTim(rs.getString("nama_tim"));
+        Date tgl = rs.getDate("tanggal_daftar");
+        if (tgl != null) {
+            p.setTanggalDaftar(tgl.toLocalDate());
+        }
+        p.setTotalBiaya(rs.getDouble("total_biaya"));
+        p.setSubsidiKampus(rs.getDouble("subsidi_kampus"));
+        p.setBiayaMandiri(rs.getDouble("biaya_mandiri"));
+        p.setStatus(rs.getString("status"));
+        return p;
     }
 
     private void rollbackDiam(Connection conn) {
