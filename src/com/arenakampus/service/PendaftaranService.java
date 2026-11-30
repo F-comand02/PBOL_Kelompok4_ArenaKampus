@@ -50,7 +50,7 @@ public class PendaftaranService {
     }
 
     public List<PendaftaranTim> cariPendaftaran(String status, String tingkat,
-                                                LocalDate dari, LocalDate sampai) throws ArenaKampusException {
+            LocalDate dari, LocalDate sampai) throws ArenaKampusException {
         if (dari != null && sampai != null && dari.isAfter(sampai)) {
             throw new ValidasiBisnisException("Tanggal 'Dari' tidak boleh lebih besar dari tanggal 'Sampai'.");
         }
@@ -74,19 +74,17 @@ public class PendaftaranService {
         double total = kompetisi.getBiayaDaftar();
         double subsidi = policy.hitungSubsidi(total);
         double mandiri = Math.max(0, total - subsidi);
-        return new double[]{total, subsidi, mandiri};
+        return new double[] { total, subsidi, mandiri };
     }
 
     public PendaftaranTim daftarkanTim(String namaTim, int idKompetisi, int idDosen,
-                                       List<AnggotaTim> anggotaList, User operator) throws ArenaKampusException {
-        // Aturan 1: Nama tim wajib diisi
+            List<AnggotaTim> anggotaList, User operator) throws ArenaKampusException {
         String cleanNamaTim = FormatUtil.sanitize(namaTim);
         if (cleanNamaTim.isEmpty()) {
             throw new ValidasiBisnisException("Nama tim wajib diisi.");
         }
 
         try {
-            // Aturan 2: Kompetisi harus tersedia, berstatus BUKA, dan memiliki kuota > 0
             Kompetisi kompetisi = kompetisiDao.findById(idKompetisi);
             if (kompetisi == null) {
                 throw new ValidasiBisnisException("Kompetisi yang dipilih tidak ditemukan.");
@@ -96,10 +94,8 @@ public class PendaftaranService {
                 throw new KuotaPenuhException(kompetisi.getNamaKompetisi());
             }
 
-            // Aturan 3, 4, 5: Validasi jumlah anggota, ketua unik, duplikasi anggota, & tidak terdaftar ganda
             validasiAnggotaTim(kompetisi, anggotaList);
 
-            // Aturan 6: Kuota bimbingan dosen pembimbing belum penuh
             DosenPembimbing dosen = dosenDao.findById(idDosen);
             if (dosen == null) {
                 throw new ValidasiBisnisException("Dosen pembimbing tidak ditemukan.");
@@ -170,7 +166,8 @@ public class PendaftaranService {
 
     public void ubahStatusPendaftaran(int idPendaftaran, String statusBaru, User user) throws ArenaKampusException {
         if (!user.isAdmin()) {
-            throw new ValidasiBisnisException("Hanya pengguna dengan role ADMIN yang dapat mengubah status persetujuan.");
+            throw new ValidasiBisnisException(
+                    "Hanya pengguna dengan role ADMIN yang dapat mengubah status persetujuan.");
         }
         try {
             pendaftaranDao.updateStatus(idPendaftaran, statusBaru);

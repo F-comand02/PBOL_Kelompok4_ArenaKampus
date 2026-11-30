@@ -3,6 +3,7 @@ package com.arenakampus.util;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComponent;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.JTextField;
@@ -18,18 +19,13 @@ import java.awt.Image;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 
-/**
- * Design system terpusat ArenaKampus: palet 3 warna utama, tipografi >= 12pt,
- * custom icon "AK", dan helper komponen Swing tanpa absolute positioning.
- */
 public final class UIStyle {
 
-    // Palet 3 Warna Utama
-    public static final Color COLOR_PRIMARY = new Color(30, 58, 95);       // Deep Navy (#1E3A5F)
-    public static final Color COLOR_ACCENT = new Color(13, 148, 136);      // Teal (#0D9488)
-    public static final Color COLOR_SURFACE = new Color(248, 250, 252);    // Light Slate (#F8FAFC)
+    public static final Color COLOR_PRIMARY = new Color(30, 58, 95);
+    public static final Color COLOR_ACCENT = new Color(13, 148, 136);
+    public static final Color COLOR_SURFACE = new Color(248, 250, 252);
+    public static final Color BG_APP = COLOR_SURFACE;
 
-    // Warna Turunan / Pendukung
     public static final Color COLOR_PRIMARY_DARK = new Color(20, 41, 69);
     public static final Color COLOR_PRIMARY_HOVER = new Color(41, 78, 125);
     public static final Color COLOR_CARD_BG = Color.WHITE;
@@ -38,7 +34,6 @@ public final class UIStyle {
     public static final Color COLOR_TEXT_MUTED = new Color(100, 116, 139);
     public static final Color COLOR_DANGER = new Color(220, 38, 38);
 
-    // Tipografi (seluruh font >= 12pt)
     public static final String FONT_FAMILY = "Segoe UI";
     public static final Font FONT_HEADER = new Font(FONT_FAMILY, Font.BOLD, 22);
     public static final Font FONT_TITLE = new Font(FONT_FAMILY, Font.BOLD, 18);
@@ -50,9 +45,6 @@ public final class UIStyle {
     private UIStyle() {
     }
 
-    /**
-     * Membuat custom ikon aplikasi "AK" berukuran 64x64 px.
-     */
     public static Image createAppIcon() {
         int size = 64;
         BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
@@ -90,6 +82,34 @@ public final class UIStyle {
 
     public static JButton createDangerButton(String text) {
         return createStyledButton(text, COLOR_DANGER, Color.WHITE);
+    }
+
+    public static JButton createSuccessButton(String text) {
+        return createPrimaryButton(text);
+    }
+
+    public static JButton createNeutralButton(String text) {
+        return createStyledButton(text, COLOR_TEXT_MUTED, Color.WHITE);
+    }
+
+    public static JLabel createTitleLabel(String text) {
+        JLabel label = new JLabel(text);
+        label.setFont(FONT_HEADER);
+        label.setForeground(COLOR_PRIMARY);
+        return label;
+    }
+
+    public static JLabel createFormLabel(String text) {
+        JLabel label = new JLabel(text);
+        label.setFont(FONT_SUBTITLE);
+        label.setForeground(COLOR_TEXT_DARK);
+        return label;
+    }
+
+    public static JTextField createTextField(int columns) {
+        JTextField field = new JTextField(columns);
+        styleTextField(field);
+        return field;
     }
 
     private static JButton createStyledButton(String text, Color bg, Color fg) {
@@ -138,4 +158,3 @@ public final class UIStyle {
         comp.setBorder(BorderFactory.createEmptyBorder(top, left, bottom, right));
     }
 }
-

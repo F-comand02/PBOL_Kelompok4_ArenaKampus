@@ -33,9 +33,6 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
 
-/**
- * Halaman Data Master 2: Manajemen Kompetisi (berelasi dengan Kategori Lomba).
- */
 public class KompetisiPanel extends JPanel {
 
     private final MasterDataService service;
@@ -145,7 +142,7 @@ public class KompetisiPanel extends JPanel {
         searchBar.add(btnCari);
         searchBar.add(btnSemua);
 
-        String[] cols = {"ID", "Kompetisi", "Kategori", "Tingkat", "Biaya Daftar", "Tutup", "Kuota", "Status"};
+        String[] cols = { "ID", "Kompetisi", "Kategori", "Tingkat", "Biaya Daftar", "Tutup", "Kuota", "Status" };
         tableModel = new DefaultTableModel(cols, 0) {
             @Override
             public boolean isCellEditable(int row, int col) {
@@ -166,7 +163,8 @@ public class KompetisiPanel extends JPanel {
         add(body, BorderLayout.CENTER);
     }
 
-    private void addField(JPanel panel, GridBagConstraints gbc, int col, int row, String label, java.awt.Component comp) {
+    private void addField(JPanel panel, GridBagConstraints gbc, int col, int row, String label,
+            java.awt.Component comp) {
         gbc.gridwidth = 1;
         gbc.weightx = 0.0;
         gbc.gridx = col;
@@ -253,14 +251,16 @@ public class KompetisiPanel extends JPanel {
     private void simpanData(boolean isUpdate) {
         KategoriLomba kat = (KategoriLomba) cmbKategori.getSelectedItem();
         if (kat == null) {
-            JOptionPane.showMessageDialog(this, "Kategori lomba belum tersedia.", "Validasi", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Kategori lomba belum tersedia.", "Validasi",
+                    JOptionPane.WARNING_MESSAGE);
             return;
         }
         LocalDate tglTutup;
         try {
             tglTutup = FormatUtil.parseTanggalIso(txtTanggalTutup.getText());
         } catch (DateTimeParseException ex) {
-            JOptionPane.showMessageDialog(this, "Format tanggal tutup harus yyyy-MM-dd (contoh: 2026-12-25).", "Format Tanggal Salah", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Format tanggal tutup harus yyyy-MM-dd (contoh: 2026-12-25).",
+                    "Format Tanggal Salah", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -273,12 +273,13 @@ public class KompetisiPanel extends JPanel {
                 ((Number) spnBiaya.getValue()).doubleValue(),
                 tglTutup,
                 (Integer) spnKuota.getValue(),
-                (String) cmbStatus.getSelectedItem()
-        );
+                (String) cmbStatus.getSelectedItem());
 
         try {
             service.saveKompetisi(k, isUpdate);
-            JOptionPane.showMessageDialog(this, isUpdate ? "Data kompetisi berhasil diperbarui." : "Kompetisi baru berhasil ditambahkan.", "Sukses", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this,
+                    isUpdate ? "Data kompetisi berhasil diperbarui." : "Kompetisi baru berhasil ditambahkan.", "Sukses",
+                    JOptionPane.INFORMATION_MESSAGE);
             resetForm();
             refreshData();
         } catch (ArenaKampusException ex) {
@@ -290,13 +291,15 @@ public class KompetisiPanel extends JPanel {
         if (!currentUser.isAdmin() || selectedId < 0) {
             return;
         }
-        int confirm = JOptionPane.showConfirmDialog(this, "Hapus kompetisi terpilih?", "Konfirmasi Hapus", JOptionPane.YES_NO_OPTION);
+        int confirm = JOptionPane.showConfirmDialog(this, "Hapus kompetisi terpilih?", "Konfirmasi Hapus",
+                JOptionPane.YES_NO_OPTION);
         if (confirm != JOptionPane.YES_OPTION) {
             return;
         }
         try {
             service.deleteKompetisi(selectedId);
-            JOptionPane.showMessageDialog(this, "Kompetisi berhasil dihapus.", "Sukses", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Kompetisi berhasil dihapus.", "Sukses",
+                    JOptionPane.INFORMATION_MESSAGE);
             resetForm();
             refreshData();
         } catch (ArenaKampusException ex) {
@@ -328,7 +331,7 @@ public class KompetisiPanel extends JPanel {
         this.currentData = list;
         tableModel.setRowCount(0);
         for (Kompetisi k : list) {
-            tableModel.addRow(new Object[]{
+            tableModel.addRow(new Object[] {
                     k.getId(),
                     k.getNamaKompetisi(),
                     k.getNamaKategori(),

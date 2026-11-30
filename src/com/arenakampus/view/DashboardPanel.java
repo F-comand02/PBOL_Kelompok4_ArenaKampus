@@ -24,10 +24,6 @@ import java.awt.Color;
 import java.awt.GridLayout;
 import java.util.List;
 
-/**
- * Panel Dashboard utama dengan 4 KPI cards live dari PostgreSQL,
- * tabel kompetisi aktif/kuota menipis, serta tabel direktori civitas polimorfik (List<Person>).
- */
 public class DashboardPanel extends JPanel {
 
     private final MasterDataService masterService;
@@ -51,7 +47,7 @@ public class DashboardPanel extends JPanel {
         this.lblKpiTotalSubsidi = new JLabel("Rp0");
 
         this.modelKompetisi = new DefaultTableModel(
-                new String[]{"Kompetisi", "Tingkat", "Batas Daftar", "Kuota", "Keterangan"}, 0) {
+                new String[] { "Kompetisi", "Tingkat", "Batas Daftar", "Kuota", "Keterangan" }, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
@@ -59,7 +55,7 @@ public class DashboardPanel extends JPanel {
         };
 
         this.modelCivitas = new DefaultTableModel(
-                new String[]{"Peran", "NIM / NIDN", "Nama Lengkap", "Ringkasan (Dynamic Binding)"}, 0) {
+                new String[] { "Peran", "NIM / NIDN", "Nama Lengkap", "Ringkasan (Dynamic Binding)" }, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
@@ -111,8 +107,7 @@ public class DashboardPanel extends JPanel {
         card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
         card.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createMatteBorder(4, 0, 0, 0, accentColor),
-                BorderFactory.createEmptyBorder(14, 16, 14, 16)
-        ));
+                BorderFactory.createEmptyBorder(14, 16, 14, 16)));
 
         JLabel lblTitle = new JLabel(title);
         lblTitle.setFont(UIStyle.FONT_SMALL);
@@ -133,7 +128,6 @@ public class DashboardPanel extends JPanel {
         JPanel grid = new JPanel(new GridLayout(1, 2, 16, 16));
         grid.setOpaque(false);
 
-        // Tabel 1: Kompetisi Aktif & Kuota Menipis
         JPanel leftCard = UIStyle.createCardPanel();
         leftCard.setLayout(new BorderLayout(8, 10));
         JLabel lblLeft = new JLabel("Kompetisi Aktif & Status Kuota");
@@ -145,7 +139,6 @@ public class DashboardPanel extends JPanel {
         leftCard.add(lblLeft, BorderLayout.NORTH);
         leftCard.add(new JScrollPane(tblKompetisi), BorderLayout.CENTER);
 
-        // Tabel 2: Direktori Civitas Polimorfik (List<Person>)
         JPanel rightCard = UIStyle.createCardPanel();
         rightCard.setLayout(new BorderLayout(8, 10));
         JLabel lblRight = new JLabel("Direktori Civitas Polimorfik (List<Person>)");
@@ -162,10 +155,6 @@ public class DashboardPanel extends JPanel {
         return grid;
     }
 
-    /**
-     * Memuat ulang seluruh angka KPI, tabel kompetisi aktif, dan direktori civitas
-     * langsung dari PostgreSQL melalui Service layer.
-     */
     public final void refreshData() {
         try {
             List<Kompetisi> kompetisiAktif = masterService.getKompetisiAktif();
@@ -178,13 +167,12 @@ public class DashboardPanel extends JPanel {
             lblKpiTotalTim.setText(String.valueOf(totalTim));
             lblKpiTotalSubsidi.setText(FormatUtil.formatRupiah(totalSubsidi));
 
-            // Isi tabel kompetisi aktif
             modelKompetisi.setRowCount(0);
             for (Kompetisi k : kompetisiAktif) {
                 String statusKuota = k.getKuotaTim() <= AppConstants.BATAS_KUOTA_MENIPIS
                         ? "KUOTA MENIPIS"
                         : "TERSEDIA";
-                modelKompetisi.addRow(new Object[]{
+                modelKompetisi.addRow(new Object[] {
                         k.getNamaKompetisi(),
                         k.getTingkat(),
                         FormatUtil.formatTanggal(k.getTanggalTutup()),
@@ -193,11 +181,10 @@ public class DashboardPanel extends JPanel {
                 });
             }
 
-            // Isi tabel direktori civitas polimorfik (Upcasting & Dynamic Binding)
             modelCivitas.setRowCount(0);
             List<Person> daftarCivitas = masterService.getDaftarCivitasPolimorfik();
             for (Person person : daftarCivitas) {
-                modelCivitas.addRow(new Object[]{
+                modelCivitas.addRow(new Object[] {
                         person.getPeranAkademik(),
                         person.getIdentitasUnik(),
                         person.getNamaLengkap(),
@@ -209,8 +196,7 @@ public class DashboardPanel extends JPanel {
                     this,
                     "Gagal memuat data dashboard: " + ex.getMessage(),
                     "Kesalahan Data",
-                    JOptionPane.ERROR_MESSAGE
-            );
+                    JOptionPane.ERROR_MESSAGE);
         }
     }
 }

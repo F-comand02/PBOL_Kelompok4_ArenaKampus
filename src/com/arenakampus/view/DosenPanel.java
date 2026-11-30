@@ -27,9 +27,6 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.List;
 
-/**
- * Halaman Data Master 4: Manajemen Dosen Pembimbing (khusus Admin).
- */
 public class DosenPanel extends JPanel {
 
     private final MasterDataService service;
@@ -122,7 +119,7 @@ public class DosenPanel extends JPanel {
         searchBar.add(btnCari);
         searchBar.add(btnSemua);
 
-        String[] cols = {"ID", "NIDN", "Nama Dosen", "Bidang Keahlian", "Kuota Bimbingan"};
+        String[] cols = { "ID", "NIDN", "Nama Dosen", "Bidang Keahlian", "Kuota Bimbingan" };
         tableModel = new DefaultTableModel(cols, 0) {
             @Override
             public boolean isCellEditable(int row, int col) {
@@ -143,7 +140,8 @@ public class DosenPanel extends JPanel {
         add(body, BorderLayout.CENTER);
     }
 
-    private void addField(JPanel panel, GridBagConstraints gbc, int col, int row, String label, java.awt.Component comp) {
+    private void addField(JPanel panel, GridBagConstraints gbc, int col, int row, String label,
+            java.awt.Component comp) {
         gbc.gridwidth = 1;
         gbc.weightx = 0.0;
         gbc.gridx = col;
@@ -217,11 +215,12 @@ public class DosenPanel extends JPanel {
                 txtNidn.getText(),
                 txtNama.getText(),
                 txtBidang.getText(),
-                (Integer) spnKuota.getValue()
-        );
+                (Integer) spnKuota.getValue());
         try {
             service.saveDosen(d, isUpdate);
-            JOptionPane.showMessageDialog(this, isUpdate ? "Data dosen berhasil diperbarui." : "Dosen baru berhasil ditambahkan.", "Sukses", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this,
+                    isUpdate ? "Data dosen berhasil diperbarui." : "Dosen baru berhasil ditambahkan.", "Sukses",
+                    JOptionPane.INFORMATION_MESSAGE);
             resetForm();
             refreshData();
         } catch (ArenaKampusException ex) {
@@ -233,7 +232,8 @@ public class DosenPanel extends JPanel {
         if (!currentUser.isAdmin() || selectedId < 0) {
             return;
         }
-        int confirm = JOptionPane.showConfirmDialog(this, "Hapus data dosen terpilih?", "Konfirmasi Hapus", JOptionPane.YES_NO_OPTION);
+        int confirm = JOptionPane.showConfirmDialog(this, "Hapus data dosen terpilih?", "Konfirmasi Hapus",
+                JOptionPane.YES_NO_OPTION);
         if (confirm != JOptionPane.YES_OPTION) {
             return;
         }
@@ -267,7 +267,7 @@ public class DosenPanel extends JPanel {
         this.currentData = list;
         tableModel.setRowCount(0);
         for (DosenPembimbing d : list) {
-            tableModel.addRow(new Object[]{
+            tableModel.addRow(new Object[] {
                     d.getId(),
                     d.getNidn(),
                     d.getNamaLengkap(),

@@ -29,9 +29,6 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.List;
 
-/**
- * Halaman Data Master 3: Manajemen Data Mahasiswa.
- */
 public class MahasiswaPanel extends JPanel {
 
     private final MasterDataService service;
@@ -74,7 +71,8 @@ public class MahasiswaPanel extends JPanel {
         txtNim = UIStyle.createTextField(14);
         txtNama = UIStyle.createTextField(20);
         txtProdi = UIStyle.createTextField(18);
-        spnAngkatan = new JSpinner(new SpinnerNumberModel(2025, AppConstants.MIN_ANGKATAN, AppConstants.MAX_ANGKATAN, 1));
+        spnAngkatan = new JSpinner(
+                new SpinnerNumberModel(2025, AppConstants.MIN_ANGKATAN, AppConstants.MAX_ANGKATAN, 1));
         spnAngkatan.setFont(UIStyle.FONT_BODY);
         spnAngkatan.setEditor(new JSpinner.NumberEditor(spnAngkatan, "#"));
         txtNoHp = UIStyle.createTextField(15);
@@ -133,7 +131,7 @@ public class MahasiswaPanel extends JPanel {
         searchBar.add(btnCari);
         searchBar.add(btnSemua);
 
-        String[] cols = {"ID", "NIM", "Nama Lengkap", "Program Studi", "Angkatan", "No. HP", "Status"};
+        String[] cols = { "ID", "NIM", "Nama Lengkap", "Program Studi", "Angkatan", "No. HP", "Status" };
         tableModel = new DefaultTableModel(cols, 0) {
             @Override
             public boolean isCellEditable(int row, int col) {
@@ -154,7 +152,8 @@ public class MahasiswaPanel extends JPanel {
         add(body, BorderLayout.CENTER);
     }
 
-    private void addField(JPanel panel, GridBagConstraints gbc, int col, int row, String label, java.awt.Component comp) {
+    private void addField(JPanel panel, GridBagConstraints gbc, int col, int row, String label,
+            java.awt.Component comp) {
         gbc.gridwidth = 1;
         gbc.weightx = 0.0;
         gbc.gridx = col;
@@ -234,11 +233,12 @@ public class MahasiswaPanel extends JPanel {
                 txtProdi.getText(),
                 (Integer) spnAngkatan.getValue(),
                 txtNoHp.getText(),
-                chkAktif.isSelected()
-        );
+                chkAktif.isSelected());
         try {
             service.saveMahasiswa(m, isUpdate);
-            JOptionPane.showMessageDialog(this, isUpdate ? "Data mahasiswa berhasil diperbarui." : "Mahasiswa baru berhasil ditambahkan.", "Sukses", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this,
+                    isUpdate ? "Data mahasiswa berhasil diperbarui." : "Mahasiswa baru berhasil ditambahkan.", "Sukses",
+                    JOptionPane.INFORMATION_MESSAGE);
             resetForm();
             refreshData();
         } catch (ArenaKampusException ex) {
@@ -250,13 +250,15 @@ public class MahasiswaPanel extends JPanel {
         if (!currentUser.isAdmin() || selectedId < 0) {
             return;
         }
-        int confirm = JOptionPane.showConfirmDialog(this, "Hapus data mahasiswa terpilih?", "Konfirmasi Hapus", JOptionPane.YES_NO_OPTION);
+        int confirm = JOptionPane.showConfirmDialog(this, "Hapus data mahasiswa terpilih?", "Konfirmasi Hapus",
+                JOptionPane.YES_NO_OPTION);
         if (confirm != JOptionPane.YES_OPTION) {
             return;
         }
         try {
             service.deleteMahasiswa(selectedId);
-            JOptionPane.showMessageDialog(this, "Mahasiswa berhasil dihapus.", "Sukses", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Mahasiswa berhasil dihapus.", "Sukses",
+                    JOptionPane.INFORMATION_MESSAGE);
             resetForm();
             refreshData();
         } catch (ArenaKampusException ex) {
@@ -284,7 +286,7 @@ public class MahasiswaPanel extends JPanel {
         this.currentData = list;
         tableModel.setRowCount(0);
         for (Mahasiswa m : list) {
-            tableModel.addRow(new Object[]{
+            tableModel.addRow(new Object[] {
                     m.getId(),
                     m.getNim(),
                     m.getNamaLengkap(),

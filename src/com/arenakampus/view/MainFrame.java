@@ -28,11 +28,6 @@ import java.awt.event.MouseEvent;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/**
- * Jendela utama aplikasi ArenaKampus (single-window navigation).
- * Menggunakan BorderLayout + CardLayout, JMenuBar, Sidebar MouseAdapter,
- * dan RBAC (ADMIN vs OPERATOR).
- */
 public class MainFrame extends JFrame {
 
     private final User currentUser;
@@ -41,6 +36,7 @@ public class MainFrame extends JFrame {
     private final JLabel lblPageTitle;
     private final Map<String, JButton> sidebarButtons;
     private DashboardPanel dashboardPanel;
+    private PendaftaranPanel pendaftaranPanel;
     private String activeCard;
 
     public MainFrame(User user) {
@@ -75,7 +71,6 @@ public class MainFrame extends JFrame {
         JMenuBar menuBar = new JMenuBar();
         menuBar.setFont(UIStyle.FONT_BODY);
 
-        // Menu Navigasi
         JMenu menuNavigasi = new JMenu("Navigasi");
         menuNavigasi.setFont(UIStyle.FONT_BODY);
 
@@ -103,7 +98,6 @@ public class MainFrame extends JFrame {
         menuNavigasi.add(miPendaftaran);
         menuNavigasi.add(miLaporan);
 
-        // Menu Akun
         JMenu menuAkun = new JMenu("Akun");
         menuAkun.setFont(UIStyle.FONT_BODY);
 
@@ -131,7 +125,6 @@ public class MainFrame extends JFrame {
         menuAkun.addSeparator();
         menuAkun.add(miKeluar);
 
-        // Menu Bantuan
         JMenu menuBantuan = new JMenu("Bantuan");
         menuBantuan.setFont(UIStyle.FONT_BODY);
 
@@ -296,10 +289,8 @@ public class MainFrame extends JFrame {
                 "Panel pengelolaan data Dosen Pembimbing (khusus ADMIN)."
         ), AppConstants.CARD_DOSEN);
 
-        contentPanel.add(createPlaceholderCard(
-                "Pendaftaran Tim Delegasi",
-                "Panel transaksi pendaftaran tim delegasi, validasi aturan bisnis, dan perhitungan subsidi."
-        ), AppConstants.CARD_PENDAFTARAN);
+        this.pendaftaranPanel = new PendaftaranPanel(currentUser);
+        contentPanel.add(pendaftaranPanel, AppConstants.CARD_PENDAFTARAN);
 
         contentPanel.add(createPlaceholderCard(
                 "Laporan & Ekspor",
@@ -332,14 +323,13 @@ public class MainFrame extends JFrame {
         wrapper.add(card);
         return wrapper;
     }
-
-    /**
-     * Berpindah panel pada CardLayout serta memperbarui judul dan highlight sidebar.
-     */
+    
     public void navigateTo(String cardKey, String pageTitle) {
         this.activeCard = cardKey;
         if (AppConstants.CARD_DASHBOARD.equals(cardKey) && dashboardPanel != null) {
             dashboardPanel.refreshData();
+        } else if (AppConstants.CARD_PENDAFTARAN.equals(cardKey) && pendaftaranPanel != null) {
+            pendaftaranPanel.refreshData();
         }
         cardLayout.show(contentPanel, cardKey);
         lblPageTitle.setText(pageTitle);
@@ -370,4 +360,3 @@ public class MainFrame extends JFrame {
         }
     }
 }
-
