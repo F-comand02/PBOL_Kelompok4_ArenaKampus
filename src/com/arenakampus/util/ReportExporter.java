@@ -1,7 +1,6 @@
 package com.arenakampus.util;
 
 import com.arenakampus.model.PendaftaranTim;
-
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -9,11 +8,6 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-/**
- * Implementasi Exportable untuk mengekspor rekap pendaftaran tim ke format .csv dan .txt.
- * Menerapkan StringBuilder (Pertemuan 03), try-with-resources (Pertemuan 04),
- * dan implementasi Interface (Pertemuan 06).
- */
 public class ReportExporter implements Exportable<PendaftaranTim> {
 
     @Override

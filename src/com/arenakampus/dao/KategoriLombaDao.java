@@ -2,7 +2,6 @@ package com.arenakampus.dao;
 
 import com.arenakampus.config.DatabaseConnection;
 import com.arenakampus.model.KategoriLomba;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -10,9 +9,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * DAO untuk Data Master 1: kategori_lomba.
- */
 public class KategoriLombaDao implements CrudDao<KategoriLomba> {
 
     @Override
