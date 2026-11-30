@@ -19,6 +19,22 @@ Sesuai panduan [Praktikum Pemrograman Berorientasi Objek Lanjutan (Guidebook Ver
 
 ---
 
+## Tim Pengembang & Task Board
+
+* **Task Board (GitHub Projects):** [TUBES PPBOL - Kelompok 4](https://github.com/F-comand02/PBOL_Kelompok4_ArenaKampus)
+* **Repositori:** `PBOL_Kelompok4_ArenaKampus`
+
+| Nama Anggota | Role | Bagian Kode & Tugas yang Dipegang |
+| :--- | :--- | :--- |
+| **Farel Yamotaro Hia** | Project Manager & Frontend Developer | Setup repo/ruleset & Task Board (T01–T02), `DatabaseConnection` & `AppConstants` (T06), 4 Panel Data Master (T14), Finalisasi README & Submit (T19, T21) |
+| **Yessica Jaklin** | Database Engineer & Frontend Developer | Desain & eksekusi `database/schema.sql` (T04), `database/seed.sql` (T05), `LaporanPanel` filter, Matriks 2D & ekspor CSV/TXT (T16) |
+| **Vedder Timothy Simbolon** | Backend Developer | Hierarki `BaseEntity`, `Person` & 7 Model OOP (T07), 4 Custom Exception & `Util` helper (T08), `CrudDao<T>` & 5 DAO Master/User (T09) |
+| **Rodotua Naomi** | Frontend Developer & Backend Developer | `SubsidiPolicy` polimorfik & Services (T11), `UIStyle`, `LoginFrame` & `MainFrame` (T12), `DashboardPanel` (T13), `PendaftaranPanel` (T15) |
+| **Daradira Vonna** | UI/UX & QA + Database Engineer | `PendaftaranTimDAO` transaksi ACID (T10), Uji integrasi & kasus gagal Exception (T17), Audit kebersihan kode & repo (T18) |
+| **Felix** | UI/UX & QA + Database Engineer | `PendaftaranTimDAO` transaksi ACID (T10), Uji integrasi & kasus gagal Exception (T17), Audit kebersihan kode & repo (T18) |
+
+---
+
 ## Arsitektur Proyek (Berlapis)
 
 Alur data berjalan satu arah dan terpisah rapi: **View (GUI) → Service (Aturan Bisnis) → DAO (SQL/JDBC) → PostgreSQL**.
