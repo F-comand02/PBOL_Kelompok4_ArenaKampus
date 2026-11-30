@@ -60,7 +60,6 @@ public class PendaftaranTimDAO {
                     + "JOIN pendaftaran_tim p ON p.id_pendaftaran = a.id_pendaftaran "
                     + "WHERE p.id_kompetisi = ? AND a.id_mahasiswa = ? AND p.status <> ?";
 
-    /** Header + batch detail + kurangi kuota dalam satu transaksi. Return id_pendaftaran baru. */
     public int insertWithTransaction(PendaftaranTim p, List<AnggotaTim> anggota)
             throws SQLException, KuotaPenuhException {
 
@@ -69,7 +68,6 @@ public class PendaftaranTimDAO {
             conn = DatabaseConnection.getConnection();
             conn.setAutoCommit(false);
 
-            // 1. Kurangi kuota (bersyarat). 0 baris terupdate = kuota habis.
             try (PreparedStatement ps = conn.prepareStatement(SQL_KURANGI_KUOTA)) {
                 int i = 1;
                 ps.setInt(i++, AppConstants.KUOTA_PER_PENDAFTARAN);
@@ -81,7 +79,6 @@ public class PendaftaranTimDAO {
                 }
             }
 
-            // 2. Insert header
             int idPendaftaran;
             try (PreparedStatement ps = conn.prepareStatement(SQL_INSERT_HEADER)) {
                 int i = 1;
@@ -101,7 +98,6 @@ public class PendaftaranTimDAO {
                 }
             }
 
-            // 3. Batch insert detail anggota
             try (PreparedStatement ps = conn.prepareStatement(SQL_INSERT_DETAIL)) {
                 for (AnggotaTim a : anggota) {
                     int i = 1;
@@ -124,10 +120,6 @@ public class PendaftaranTimDAO {
         }
     }
 
-    /**
-     * Ubah status. Ke DITOLAK => kuota dikembalikan.
-     * Dari DITOLAK ke status lain => kuota diambil lagi (bisa KuotaPenuhException).
-     */
     public void updateStatus(int idPendaftaran, String statusBaru)
             throws SQLException, KuotaPenuhException {
 
@@ -190,7 +182,6 @@ public class PendaftaranTimDAO {
         }
     }
 
-    /** Dipakai Service untuk validasi batas anggota. */
     public int getMaksAnggota(int idKompetisi) throws SQLException {
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(SQL_MAKS_ANGGOTA)) {
@@ -204,7 +195,6 @@ public class PendaftaranTimDAO {
         }
     }
 
-    /** True jika mahasiswa sudah ada di tim lain (non-DITOLAK) pada kompetisi yang sama. */
     public boolean isMahasiswaSudahTerdaftar(int idKompetisi, int idMahasiswa) throws SQLException {
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(SQL_MAHASISWA_SUDAH_TERDAFTAR)) {
