@@ -27,9 +27,6 @@ public class Mahasiswa extends Person {
         this.statusAktif = statusAktif;
     }
 
-    /**
-     * Copy constructor (Pertemuan 02).
-     */
     public Mahasiswa(Mahasiswa other) {
         this(other.id, other.nim, other.namaLengkap, other.prodi,
                 other.angkatan, other.noHp, other.statusAktif);

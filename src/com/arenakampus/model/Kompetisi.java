@@ -34,9 +34,6 @@ public class Kompetisi extends BaseEntity {
         this.status = status;
     }
 
-    /**
-     * Copy constructor untuk membuat salinan aman objek Kompetisi (Pertemuan 02).
-     */
     public Kompetisi(Kompetisi other) {
         this(other.id, other.idKategori, other.namaKompetisi, other.penyelenggara,
                 other.tingkat, other.biayaDaftar, other.tanggalTutup,

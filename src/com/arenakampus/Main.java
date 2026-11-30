@@ -5,7 +5,6 @@ import com.arenakampus.view.LoginFrame;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
-
 public class Main {
 
     public static void main(String[] args) {
@@ -21,4 +20,3 @@ public class Main {
         });
     }
 }
-

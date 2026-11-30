@@ -1,6 +1,5 @@
 package com.arenakampus.model;
 
-
 public abstract class BaseEntity {
 
     protected int id;
@@ -21,8 +20,5 @@ public abstract class BaseEntity {
         this.id = id;
     }
 
-    /**
-     * Setiap entitas turunan wajib mendefinisikan ringkasan deskriptifnya sendiri.
-     */
     public abstract String getRingkasan();
 }

@@ -1,6 +1,5 @@
 package com.arenakampus.model;
 
-
 public class DosenPembimbing extends Person {
 
     private String nidn;

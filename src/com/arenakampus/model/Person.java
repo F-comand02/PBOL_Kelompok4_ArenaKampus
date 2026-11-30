@@ -21,14 +21,8 @@ public abstract class Person extends BaseEntity {
         this.namaLengkap = namaLengkap;
     }
 
-    /**
-     * Mengembalikan nomor identitas unik (NIM untuk Mahasiswa, NIDN untuk Dosen).
-     */
     public abstract String getIdentitasUnik();
 
-    /**
-     * Mengembalikan peran civitas di dalam ekosistem kompetisi kampus.
-     */
     public abstract String getPeranAkademik();
 
     @Override

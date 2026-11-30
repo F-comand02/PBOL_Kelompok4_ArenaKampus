@@ -58,7 +58,6 @@ public class LaporanPanel extends JPanel {
 
         add(UIStyle.createTitleLabel("Laporan & Rekap Delegasi Kompetisi"), BorderLayout.NORTH);
 
-        // Filter & Ekspor Toolbar
         JPanel filterCard = UIStyle.createCardPanel();
         filterCard.setLayout(new FlowLayout(FlowLayout.LEFT, 10, 6));
 
@@ -106,7 +105,6 @@ public class LaporanPanel extends JPanel {
         filterCard.add(btnCsv);
         filterCard.add(btnTxt);
 
-        // Tabel Utama Laporan
         JPanel tableCard = UIStyle.createCardPanel();
         tableCard.setLayout(new BorderLayout(0, 10));
 
@@ -127,7 +125,6 @@ public class LaporanPanel extends JPanel {
         tableCard.add(new JScrollPane(tblLaporan), BorderLayout.CENTER);
         tableCard.add(lblRingkasanKeuangan, BorderLayout.SOUTH);
 
-        // Panel Matriks 2D Distribusi (Tingkat x Status - Pertemuan 03)
         JPanel matriksCard = UIStyle.createCardPanel();
         matriksCard.setLayout(new BorderLayout(0, 8));
         matriksCard.add(UIStyle.createFormLabel("Matriks 2D Distribusi Delegasi (Tingkat x Status)"), BorderLayout.NORTH);

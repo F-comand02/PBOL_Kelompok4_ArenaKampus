@@ -292,7 +292,7 @@ public class MainFrame extends JFrame {
         this.laporanPanel = new LaporanPanel();
         contentPanel.add(laporanPanel, AppConstants.CARD_LAPORAN);
     }
-    
+
     public void navigateTo(String cardKey, String pageTitle) {
         this.activeCard = cardKey;
         if (AppConstants.CARD_DASHBOARD.equals(cardKey) && dashboardPanel != null) {

@@ -9,8 +9,6 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
-//Kelola koneksi JDBC ke database PostgreSQL. Dan melakukan penyelerasan
-//Membaca kredensial dari file db.properties (bukan hardcoded di source code).
 public final class DatabaseConnection {
 
     private static final String CONFIG_FILE_NAME = "db.properties";
@@ -22,9 +20,6 @@ public final class DatabaseConnection {
     private DatabaseConnection() {
     }
 
-//Memuat konfigurasi koneksi dari src/main/resources/db.properties path ini wak
-//atau file db.properties di direktori root proyek.
-
     private static synchronized void loadProperties() throws SQLException {
         if (loaded) {
             return;
@@ -32,7 +27,6 @@ public final class DatabaseConnection {
         Properties props = new Properties();
         boolean found = false;
 
-        // Kalau ini cek di root proyek (db.properties)
         File rootFile = new File(CONFIG_FILE_NAME);
         if (rootFile.exists() && rootFile.isFile()) {
             try (InputStream in = new FileInputStream(rootFile)) {
@@ -43,7 +37,6 @@ public final class DatabaseConnection {
             }
         }
 
-        // Kalau ini cek src/main/resources/db.properties (classpath)
         if (!found) {
             try (InputStream in = DatabaseConnection.class.getClassLoader().getResourceAsStream(CONFIG_FILE_NAME)) {
                 if (in != null) {
@@ -72,15 +65,10 @@ public final class DatabaseConnection {
         loaded = true;
     }
 
-// Membuka koneksi baru ke PostgreSQL, Untuk memanggil wajib menutup koneksi
-// Menggunakan try-with-resources agar tidak terjadi kebocoran koneksi
-
     public static Connection getConnection() throws SQLException {
         loadProperties();
         return DriverManager.getConnection(url, user, password);
     }
-
-// Melakukan pengujian cepat apakah koneksi database aktif dan valid.
 
     public static boolean testConnection() {
         try (Connection conn = getConnection()) {
