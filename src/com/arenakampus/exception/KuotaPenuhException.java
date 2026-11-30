@@ -1,5 +1,10 @@
 package com.arenakampus.exception;
 
+public class KuotaPenuhException extends Exception {
+    public KuotaPenuhException(String message) {
+        super(message);
+    }
+}
 public class KuotaPenuhException extends ArenaKampusException {
 
     private final String namaKompetisi;
