@@ -36,6 +36,10 @@ public class MainFrame extends JFrame {
     private final JLabel lblPageTitle;
     private final Map<String, JButton> sidebarButtons;
     private DashboardPanel dashboardPanel;
+    private KategoriPanel kategoriPanel;
+    private KompetisiPanel kompetisiPanel;
+    private MahasiswaPanel mahasiswaPanel;
+    private DosenPanel dosenPanel;
     private PendaftaranPanel pendaftaranPanel;
     private LaporanPanel laporanPanel;
     private String activeCard;
@@ -270,25 +274,17 @@ public class MainFrame extends JFrame {
         this.dashboardPanel = new DashboardPanel();
         contentPanel.add(dashboardPanel, AppConstants.CARD_DASHBOARD);
 
-        contentPanel.add(createPlaceholderCard(
-                "Master Kategori Lomba",
-                "Panel pengelolaan data Kategori Lomba (khusus ADMIN)."
-        ), AppConstants.CARD_KATEGORI);
+        this.kategoriPanel = new KategoriPanel(currentUser);
+        contentPanel.add(kategoriPanel, AppConstants.CARD_KATEGORI);
 
-        contentPanel.add(createPlaceholderCard(
-                "Master Kompetisi",
-                "Panel pengelolaan data Kompetisi mahasiswa."
-        ), AppConstants.CARD_KOMPETISI);
+        this.kompetisiPanel = new KompetisiPanel(currentUser);
+        contentPanel.add(kompetisiPanel, AppConstants.CARD_KOMPETISI);
 
-        contentPanel.add(createPlaceholderCard(
-                "Master Mahasiswa",
-                "Panel pengelolaan data Mahasiswa peserta delegasi."
-        ), AppConstants.CARD_MAHASISWA);
+        this.mahasiswaPanel = new MahasiswaPanel(currentUser);
+        contentPanel.add(mahasiswaPanel, AppConstants.CARD_MAHASISWA);
 
-        contentPanel.add(createPlaceholderCard(
-                "Master Dosen Pembimbing",
-                "Panel pengelolaan data Dosen Pembimbing (khusus ADMIN)."
-        ), AppConstants.CARD_DOSEN);
+        this.dosenPanel = new DosenPanel(currentUser);
+        contentPanel.add(dosenPanel, AppConstants.CARD_DOSEN);
 
         this.pendaftaranPanel = new PendaftaranPanel(currentUser);
         contentPanel.add(pendaftaranPanel, AppConstants.CARD_PENDAFTARAN);
@@ -296,37 +292,19 @@ public class MainFrame extends JFrame {
         this.laporanPanel = new LaporanPanel();
         contentPanel.add(laporanPanel, AppConstants.CARD_LAPORAN);
     }
-
-    private JPanel createPlaceholderCard(String title, String description) {
-        JPanel wrapper = new JPanel(new GridBagLayout());
-        wrapper.setBackground(UIStyle.COLOR_SURFACE);
-        UIStyle.setPadding(wrapper, 24, 24, 24, 24);
-
-        JPanel card = UIStyle.createCardPanel();
-        card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
-
-        JLabel lblTitle = new JLabel(title);
-        lblTitle.setFont(UIStyle.FONT_HEADER);
-        lblTitle.setForeground(UIStyle.COLOR_PRIMARY);
-        lblTitle.setAlignmentX(LEFT_ALIGNMENT);
-
-        JLabel lblDesc = new JLabel(description);
-        lblDesc.setFont(UIStyle.FONT_BODY);
-        lblDesc.setForeground(UIStyle.COLOR_TEXT_MUTED);
-        lblDesc.setAlignmentX(LEFT_ALIGNMENT);
-
-        card.add(lblTitle);
-        card.add(Box.createVerticalStrut(10));
-        card.add(lblDesc);
-
-        wrapper.add(card);
-        return wrapper;
-    }
     
     public void navigateTo(String cardKey, String pageTitle) {
         this.activeCard = cardKey;
         if (AppConstants.CARD_DASHBOARD.equals(cardKey) && dashboardPanel != null) {
             dashboardPanel.refreshData();
+        } else if (AppConstants.CARD_KATEGORI.equals(cardKey) && kategoriPanel != null) {
+            kategoriPanel.refreshData();
+        } else if (AppConstants.CARD_KOMPETISI.equals(cardKey) && kompetisiPanel != null) {
+            kompetisiPanel.refreshData();
+        } else if (AppConstants.CARD_MAHASISWA.equals(cardKey) && mahasiswaPanel != null) {
+            mahasiswaPanel.refreshData();
+        } else if (AppConstants.CARD_DOSEN.equals(cardKey) && dosenPanel != null) {
+            dosenPanel.refreshData();
         } else if (AppConstants.CARD_PENDAFTARAN.equals(cardKey) && pendaftaranPanel != null) {
             pendaftaranPanel.refreshData();
         } else if (AppConstants.CARD_LAPORAN.equals(cardKey) && laporanPanel != null) {
