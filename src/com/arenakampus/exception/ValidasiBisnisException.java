@@ -5,3 +5,9 @@ public class ValidasiBisnisException extends Exception {
         super(message);
     }
 }
+public class ValidasiBisnisException extends ArenaKampusException {
+
+    public ValidasiBisnisException(String message) {
+        super(message);
+    }
+}

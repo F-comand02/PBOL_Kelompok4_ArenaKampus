@@ -4,10 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Data Transaksi 1 (Header): Pendaftaran Tim Delegasi Kompetisi.
- * Merujuk ke Kompetisi, DosenPembimbing, User, dan memiliki daftar AnggotaTim (Detail).
- */
+
 public class PendaftaranTim extends BaseEntity {
 
     private String kodeRegistrasi;

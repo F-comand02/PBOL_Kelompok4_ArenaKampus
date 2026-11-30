@@ -1,9 +1,5 @@
 package com.arenakampus.model;
 
-/**
- * Data Transaksi 2 (Detail): Anggota Tim Delegasi.
- * Menghubungkan tabel pendaftaran_tim dengan tabel mahasiswa beserta perannya (KETUA/ANGGOTA).
- */
 public class AnggotaTim extends BaseEntity {
 
     private int idPendaftaran;
