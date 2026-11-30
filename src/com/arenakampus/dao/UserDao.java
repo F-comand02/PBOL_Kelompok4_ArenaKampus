@@ -2,16 +2,11 @@ package com.arenakampus.dao;
 
 import com.arenakampus.config.DatabaseConnection;
 import com.arenakampus.model.User;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-/**
- * DAO khusus tabel users untuk autentikasi login.
- * Tidak menampilkan JOptionPane (pemisahan lapisan DAO vs View).
- */
 public class UserDao {
 
     public User findByUsernameAndPassword(String username, String password) throws SQLException {

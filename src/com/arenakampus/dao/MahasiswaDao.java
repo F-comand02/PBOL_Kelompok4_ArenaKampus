@@ -2,7 +2,6 @@ package com.arenakampus.dao;
 
 import com.arenakampus.config.DatabaseConnection;
 import com.arenakampus.model.Mahasiswa;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -10,9 +9,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * DAO untuk Data Master 3: mahasiswa.
- */
 public class MahasiswaDao implements CrudDao<Mahasiswa> {
 
     @Override

@@ -6,11 +6,6 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
-/**
- * Helper terpusat untuk pemformatan mata uang Rupiah, tanggal, dan pengolahan String.
- * Menerapkan Method Overloading (Pertemuan 05) dan StringBuilder (Pertemuan 03),
- * serta mencegah duplikasi kode di berbagai panel (Standar Kode Rapi - Bagian 5).
- */
 public final class FormatUtil {
 
     private static final Locale LOCALE_ID = Locale.forLanguageTag("id-ID");

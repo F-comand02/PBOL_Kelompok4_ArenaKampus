@@ -2,7 +2,6 @@ package com.arenakampus.dao;
 
 import com.arenakampus.config.DatabaseConnection;
 import com.arenakampus.model.Kompetisi;
-
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;
@@ -11,9 +10,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * DAO untuk Data Master 2: kompetisi (berelasi JOIN dengan kategori_lomba).
- */
 public class KompetisiDao implements CrudDao<Kompetisi> {
 
     private static final String BASE_SELECT =
