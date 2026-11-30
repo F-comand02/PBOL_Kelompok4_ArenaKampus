@@ -37,6 +37,7 @@ public class MainFrame extends JFrame {
     private final Map<String, JButton> sidebarButtons;
     private DashboardPanel dashboardPanel;
     private PendaftaranPanel pendaftaranPanel;
+    private LaporanPanel laporanPanel;
     private String activeCard;
 
     public MainFrame(User user) {
@@ -292,10 +293,8 @@ public class MainFrame extends JFrame {
         this.pendaftaranPanel = new PendaftaranPanel(currentUser);
         contentPanel.add(pendaftaranPanel, AppConstants.CARD_PENDAFTARAN);
 
-        contentPanel.add(createPlaceholderCard(
-                "Laporan & Ekspor",
-                "Panel rekap distribusi Tingkat x Status serta ekspor CSV/TXT."
-        ), AppConstants.CARD_LAPORAN);
+        this.laporanPanel = new LaporanPanel();
+        contentPanel.add(laporanPanel, AppConstants.CARD_LAPORAN);
     }
 
     private JPanel createPlaceholderCard(String title, String description) {
@@ -330,6 +329,8 @@ public class MainFrame extends JFrame {
             dashboardPanel.refreshData();
         } else if (AppConstants.CARD_PENDAFTARAN.equals(cardKey) && pendaftaranPanel != null) {
             pendaftaranPanel.refreshData();
+        } else if (AppConstants.CARD_LAPORAN.equals(cardKey) && laporanPanel != null) {
+            laporanPanel.refreshData();
         }
         cardLayout.show(contentPanel, cardKey);
         lblPageTitle.setText(pageTitle);
