@@ -1,9 +1,6 @@
 package com.arenakampus.model;
 
-/**
- * Data Master 4: Dosen Pembimbing (mewarisi abstract class Person).
- * Menerapkan Inheritance, super(), dan Method Overriding (Pertemuan 05 & 06).
- */
+
 public class DosenPembimbing extends Person {
 
     private String nidn;

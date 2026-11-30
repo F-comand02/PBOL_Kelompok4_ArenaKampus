@@ -1,9 +1,5 @@
 package com.arenakampus.model;
 
-/**
- * Data Master 1: Kategori Lomba (misal Competitive Programming, AI & ML, UI/UX).
- * Menerapkan constructor overloading dengan this(...) dan encapsulation.
- */
 public class KategoriLomba extends BaseEntity {
 
     private String kodeKategori;

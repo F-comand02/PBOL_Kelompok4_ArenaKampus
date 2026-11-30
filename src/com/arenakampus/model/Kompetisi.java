@@ -2,10 +2,6 @@ package com.arenakampus.model;
 
 import java.time.LocalDate;
 
-/**
- * Data Master 2: Kompetisi / Perlombaan Mahasiswa.
- * Menyertakan constructor overloading, this(...), dan copy constructor (Pertemuan 02).
- */
 public class Kompetisi extends BaseEntity {
 
     private int idKategori;

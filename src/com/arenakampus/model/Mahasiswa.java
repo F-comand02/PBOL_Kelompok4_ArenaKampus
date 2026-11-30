@@ -1,9 +1,5 @@
 package com.arenakampus.model;
 
-/**
- * Data Master 3: Mahasiswa (mewarisi abstract class Person).
- * Menerapkan extends, super, @Override, dan copy constructor (Pertemuan 02 & 05).
- */
 public class Mahasiswa extends Person {
 
     private String nim;

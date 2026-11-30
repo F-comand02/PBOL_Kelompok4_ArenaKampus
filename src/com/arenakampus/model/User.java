@@ -2,9 +2,6 @@ package com.arenakampus.model;
 
 import com.arenakampus.config.AppConstants;
 
-/**
- * Model pengguna untuk autentikasi login dan hak akses (ADMIN / OPERATOR).
- */
 public class User extends BaseEntity {
 
     private String username;
