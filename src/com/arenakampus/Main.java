@@ -5,16 +5,14 @@ import com.arenakampus.view.LoginFrame;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
-/**
- * Entry point aplikasi desktop ArenaKampus.
- */
+
 public class Main {
 
     public static void main(String[] args) {
         try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+            UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
         } catch (Exception ignored) {
-            // Fallback ke Look & Feel default JVM jika sistem L&F tidak tersedia
+
         }
 
         SwingUtilities.invokeLater(() -> {
