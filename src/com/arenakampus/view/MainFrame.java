@@ -40,6 +40,7 @@ public class MainFrame extends JFrame {
     private final JPanel contentPanel;
     private final JLabel lblPageTitle;
     private final Map<String, JButton> sidebarButtons;
+    private DashboardPanel dashboardPanel;
     private String activeCard;
 
     public MainFrame(User user) {
@@ -272,11 +273,8 @@ public class MainFrame extends JFrame {
 
     private void initCards() {
         contentPanel.setBackground(UIStyle.COLOR_SURFACE);
-        contentPanel.add(createPlaceholderCard(
-                "Selamat Datang di " + AppConstants.APP_NAME,
-                "Anda masuk sebagai " + currentUser.getNamaLengkap() + " [" + currentUser.getRole() + "]. "
-                        + "Gunakan menu di sidebar untuk mengelola data master, pendaftaran tim, dan laporan."
-        ), AppConstants.CARD_DASHBOARD);
+        this.dashboardPanel = new DashboardPanel();
+        contentPanel.add(dashboardPanel, AppConstants.CARD_DASHBOARD);
 
         contentPanel.add(createPlaceholderCard(
                 "Master Kategori Lomba",
@@ -340,6 +338,9 @@ public class MainFrame extends JFrame {
      */
     public void navigateTo(String cardKey, String pageTitle) {
         this.activeCard = cardKey;
+        if (AppConstants.CARD_DASHBOARD.equals(cardKey) && dashboardPanel != null) {
+            dashboardPanel.refreshData();
+        }
         cardLayout.show(contentPanel, cardKey);
         lblPageTitle.setText(pageTitle);
 
