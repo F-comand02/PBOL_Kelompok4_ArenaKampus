@@ -27,10 +27,6 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 
-/**
- * Halaman login aplikasi ArenaKampus.
- * Seluruh autentikasi didelegasikan ke AuthService tanpa logika bisnis di View.
- */
 public class LoginFrame extends JFrame {
 
     private final AuthService authService;
@@ -63,7 +59,6 @@ public class LoginFrame extends JFrame {
     }
 
     private void initComponents() {
-        // Header Banner (NORTH)
         JPanel headerPanel = new JPanel();
         headerPanel.setBackground(UIStyle.COLOR_PRIMARY);
         headerPanel.setLayout(new BoxLayout(headerPanel, BoxLayout.Y_AXIS));
@@ -90,7 +85,6 @@ public class LoginFrame extends JFrame {
 
         add(headerPanel, BorderLayout.NORTH);
 
-        // Form Card (CENTER)
         JPanel centerWrapper = new JPanel(new GridBagLayout());
         centerWrapper.setBackground(UIStyle.COLOR_SURFACE);
         UIStyle.setPadding(centerWrapper, 20, 24, 20, 24);
@@ -174,8 +168,7 @@ public class LoginFrame extends JFrame {
                     this,
                     ex.getMessage(),
                     "Login Gagal",
-                    JOptionPane.WARNING_MESSAGE
-            );
+                    JOptionPane.WARNING_MESSAGE);
             txtPassword.setText("");
             txtPassword.requestFocusInWindow();
         }
@@ -188,16 +181,13 @@ public class LoginFrame extends JFrame {
                     this,
                     "Koneksi ke database PostgreSQL berhasil!",
                     "Koneksi Sukses",
-                    JOptionPane.INFORMATION_MESSAGE
-            );
+                    JOptionPane.INFORMATION_MESSAGE);
         } else {
             JOptionPane.showMessageDialog(
                     this,
                     "Gagal terhubung ke PostgreSQL. Pastikan db.properties dan server database aktif.",
                     "Koneksi Gagal",
-                    JOptionPane.ERROR_MESSAGE
-            );
+                    JOptionPane.ERROR_MESSAGE);
         }
     }
 }
-

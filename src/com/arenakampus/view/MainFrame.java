@@ -28,11 +28,6 @@ import java.awt.event.MouseEvent;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/**
- * Jendela utama aplikasi ArenaKampus (single-window navigation).
- * Menggunakan BorderLayout + CardLayout, JMenuBar, Sidebar MouseAdapter,
- * dan RBAC (ADMIN vs OPERATOR).
- */
 public class MainFrame extends JFrame {
 
     private final User currentUser;
@@ -75,7 +70,6 @@ public class MainFrame extends JFrame {
         JMenuBar menuBar = new JMenuBar();
         menuBar.setFont(UIStyle.FONT_BODY);
 
-        // Menu Navigasi
         JMenu menuNavigasi = new JMenu("Navigasi");
         menuNavigasi.setFont(UIStyle.FONT_BODY);
 
@@ -103,7 +97,6 @@ public class MainFrame extends JFrame {
         menuNavigasi.add(miPendaftaran);
         menuNavigasi.add(miLaporan);
 
-        // Menu Akun
         JMenu menuAkun = new JMenu("Akun");
         menuAkun.setFont(UIStyle.FONT_BODY);
 
@@ -131,7 +124,6 @@ public class MainFrame extends JFrame {
         menuAkun.addSeparator();
         menuAkun.add(miKeluar);
 
-        // Menu Bantuan
         JMenu menuBantuan = new JMenu("Bantuan");
         menuBantuan.setFont(UIStyle.FONT_BODY);
 
@@ -332,10 +324,7 @@ public class MainFrame extends JFrame {
         wrapper.add(card);
         return wrapper;
     }
-
-    /**
-     * Berpindah panel pada CardLayout serta memperbarui judul dan highlight sidebar.
-     */
+    
     public void navigateTo(String cardKey, String pageTitle) {
         this.activeCard = cardKey;
         if (AppConstants.CARD_DASHBOARD.equals(cardKey) && dashboardPanel != null) {
