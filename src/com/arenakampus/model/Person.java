@@ -1,9 +1,5 @@
 package com.arenakampus.model;
 
-/**
- * Abstract class turunan BaseEntity untuk entitas civitas akademika (Mahasiswa & Dosen).
- * Digunakan untuk mendemonstrasikan Inheritance, super(), dan Polymorphism (Upcasting).
- */
 public abstract class Person extends BaseEntity {
 
     protected String namaLengkap;

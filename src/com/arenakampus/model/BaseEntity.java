@@ -1,9 +1,6 @@
 package com.arenakampus.model;
 
-/**
- * Abstract class induk bagi seluruh entitas utama di ArenaKampus.
- * Menerapkan Pertemuan 05 (Inheritance) & Pertemuan 06 (Abstract Class).
- */
+
 public abstract class BaseEntity {
 
     protected int id;
