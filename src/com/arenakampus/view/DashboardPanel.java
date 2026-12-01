@@ -55,7 +55,7 @@ public class DashboardPanel extends JPanel {
         };
 
         this.modelCivitas = new DefaultTableModel(
-                new String[] { "Peran", "NIM / NIDN", "Nama Lengkap", "Ringkasan (Dynamic Binding)" }, 0) {
+                new String[] { "Peran", "NIM / NIDN", "Nama Lengkap", "Ringkasan" }, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
@@ -141,7 +141,7 @@ public class DashboardPanel extends JPanel {
 
         JPanel rightCard = UIStyle.createCardPanel();
         rightCard.setLayout(new BorderLayout(8, 10));
-        JLabel lblRight = new JLabel("Direktori Civitas Polimorfik (List<Person>)");
+        JLabel lblRight = new JLabel("Direktori Civitas Polimorfik");
         lblRight.setFont(UIStyle.FONT_TITLE);
         lblRight.setForeground(UIStyle.COLOR_PRIMARY);
 
