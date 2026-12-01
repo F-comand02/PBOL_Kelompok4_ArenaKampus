@@ -253,7 +253,7 @@ public class PendaftaranPanel extends JPanel {
         JPanel header = new JPanel(new BorderLayout());
         header.setOpaque(false);
 
-        JLabel lblTitle = new JLabel("Riwayat Pendaftaran Tim (Klik Kanan / Double-Click untuk Detail & Aksi)");
+        JLabel lblTitle = new JLabel("Riwayat Pendaftaran (Klik Kanan / 2x Klik)");
         lblTitle.setFont(UIStyle.FONT_TITLE);
         lblTitle.setForeground(UIStyle.COLOR_PRIMARY);
 

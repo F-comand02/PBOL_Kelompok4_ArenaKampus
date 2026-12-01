@@ -59,7 +59,7 @@ public class LaporanPanel extends JPanel {
         add(UIStyle.createTitleLabel("Laporan & Rekap Delegasi Kompetisi"), BorderLayout.NORTH);
 
         JPanel filterCard = UIStyle.createCardPanel();
-        filterCard.setLayout(new FlowLayout(FlowLayout.LEFT, 10, 6));
+        filterCard.setLayout(new java.awt.GridLayout(2, 1, 0, 6));
 
         cmbStatus = new JComboBox<>();
         cmbStatus.addItem("SEMUA");
@@ -92,18 +92,26 @@ public class LaporanPanel extends JPanel {
         btnCsv.addActionListener(e -> eksporFile(true));
         btnTxt.addActionListener(e -> eksporFile(false));
 
-        filterCard.add(UIStyle.createFormLabel("Status:"));
-        filterCard.add(cmbStatus);
-        filterCard.add(UIStyle.createFormLabel("Tingkat:"));
-        filterCard.add(cmbTingkat);
-        filterCard.add(UIStyle.createFormLabel("Dari (yyyy-MM-dd):"));
-        filterCard.add(txtDari);
-        filterCard.add(UIStyle.createFormLabel("Sampai:"));
-        filterCard.add(txtSampai);
-        filterCard.add(btnFilter);
-        filterCard.add(btnReset);
-        filterCard.add(btnCsv);
-        filterCard.add(btnTxt);
+        JPanel rowFilter = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 2));
+        rowFilter.setOpaque(false);
+        rowFilter.add(UIStyle.createFormLabel("Status:"));
+        rowFilter.add(cmbStatus);
+        rowFilter.add(UIStyle.createFormLabel("Tingkat:"));
+        rowFilter.add(cmbTingkat);
+        rowFilter.add(UIStyle.createFormLabel("Dari (yyyy-MM-dd):"));
+        rowFilter.add(txtDari);
+        rowFilter.add(UIStyle.createFormLabel("Sampai:"));
+        rowFilter.add(txtSampai);
+
+        JPanel rowAction = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 2));
+        rowAction.setOpaque(false);
+        rowAction.add(btnFilter);
+        rowAction.add(btnReset);
+        rowAction.add(btnCsv);
+        rowAction.add(btnTxt);
+
+        filterCard.add(rowFilter);
+        filterCard.add(rowAction);
 
         JPanel tableCard = UIStyle.createCardPanel();
         tableCard.setLayout(new BorderLayout(0, 10));
