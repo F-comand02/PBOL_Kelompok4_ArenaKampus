@@ -211,24 +211,28 @@ public class PendaftaranPanel extends JPanel {
         lblAnggota.setFont(UIStyle.FONT_TITLE);
         lblAnggota.setForeground(UIStyle.COLOR_PRIMARY);
 
-        JPanel addMemberBar = new JPanel();
+        JPanel addMemberBar = new JPanel(new java.awt.GridLayout(2, 1, 0, 6));
         addMemberBar.setOpaque(false);
-        addMemberBar.setLayout(new BoxLayout(addMemberBar, BoxLayout.X_AXIS));
         cmbMahasiswa.setFont(UIStyle.FONT_BODY);
         cmbPeran.setFont(UIStyle.FONT_BODY);
+
+        JPanel rowPilih = new JPanel(new BorderLayout(6, 0));
+        rowPilih.setOpaque(false);
+        rowPilih.add(cmbMahasiswa, BorderLayout.CENTER);
+        rowPilih.add(cmbPeran, BorderLayout.EAST);
 
         JButton btnTambahAnggota = UIStyle.createPrimaryButton("+ Tambah");
         JButton btnHapusAnggota = UIStyle.createDangerButton("Hapus");
         btnTambahAnggota.addActionListener(e -> tambahAnggotaSementara());
         btnHapusAnggota.addActionListener(e -> hapusAnggotaSementara());
 
-        addMemberBar.add(cmbMahasiswa);
-        addMemberBar.add(Box.createHorizontalStrut(6));
-        addMemberBar.add(cmbPeran);
-        addMemberBar.add(Box.createHorizontalStrut(6));
-        addMemberBar.add(btnTambahAnggota);
-        addMemberBar.add(Box.createHorizontalStrut(6));
-        addMemberBar.add(btnHapusAnggota);
+        JPanel rowBtn = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        rowBtn.setOpaque(false);
+        rowBtn.add(btnTambahAnggota);
+        rowBtn.add(btnHapusAnggota);
+
+        addMemberBar.add(rowPilih);
+        addMemberBar.add(rowBtn);
 
         JPanel northRight = new JPanel(new BorderLayout(6, 6));
         northRight.setOpaque(false);
